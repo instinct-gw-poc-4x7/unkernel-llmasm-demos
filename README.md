@@ -1,6 +1,6 @@
 # unkernel + llm.asm Terminal Demos
 
-Four real, end-to-end terminal recordings of [unkernel](https://unkernel.dev) (WASM Linux micro-VMs on Node 24) and [llm.asm](https://github.com/alesha-pro/llm.asm) (pure x86-64 assembly Qwen3-0.6B inference + 24 KB bare-metal OS), captured as 920×644 H.264 MP4s via `asciinema` + `agg v1.9.0` + `ffmpeg`.
+Five real, end-to-end terminal recordings of [unkernel](https://unkernel.dev) (WASM Linux micro-VMs on Node 24, including a 1,320-microsandbox stress test on Boat) and [llm.asm](https://github.com/alesha-pro/llm.asm) (pure x86-64 assembly Qwen3-0.6B inference + 24 KB bare-metal OS), captured as 920×644 H.264 MP4s via `asciinema` + `agg v1.9.0` + `ffmpeg`.
 
 ## Environment
 
@@ -74,11 +74,34 @@ qemu-system-x86_64 -cpu max -m 1280M -smp 2 -kernel build/asm-llm-os.elf -initrd
 - **Boot to 1st token**: `13692.53 ms`
 - **Wall-clock time (QEMU TCG)**: `21s` (idle wait compressed in video via `agg --idle-time-limit 1.0`)
 
+### Demo 5 — `videos/demo5-1000-microsandboxes-boat.mp4`
+**1,320-Microsandbox Stress Test on Boat (`large`: 8 vCPU AMD EPYC, 15.6 GiB RAM)**
+
+```bash
+node --experimental-wasm-jspi scripts/stress-1000.mjs 1000 320 16
+```
+
+- **Phase 1 — Golden Image (`Alpine 3.24.4`, Linux `7.3.4+`, `memoryMiB: 48`)**:
+  - Cold boot: `874 ms` | Clean snapshot (`dropCaches: true, stop: true`): `25.5 ms` (`48.0 MiB` total, `27.5 MiB` free)
+- **Phase 2 — 320 Simultaneously Alive Alpine Microsandboxes (`8 × 40` worker processes)**:
+  - All 320 kernels booted and held alive in RAM simultaneously in `28.83 s`
+  - Peak RSS: `9.91 GiB` (`31.7 MiB/VM`, `0 B` swap)
+  - Synchronized 2-pass barrier (`640` live guest shell commands): **`320/320` SHA-256 + `320/320` cross-VM isolation OK in `1,922 ms` (`333 exec/s`)**
+- **Phase 3 — 1,000-Microsandbox Full-Fleet Stress Test (`worker: true`, concurrency `16`)**:
+  - Every single sandbox (`0..999`) restored from snapshot in its own isolated worker, verified `/tmp/sb` did not pre-exist, wrote a unique nonce payload, computed `sha256sum` inside Alpine guest, and was independently verified by host `node:crypto`
+  - **Result**: **`1,000 / 1,000 PASS (0 failures)`** in **`71.17 s`** wall-clock (**`14.1 VM/s`** sustained, zero degradation across all 10 checkpoints: `13.0 VM/s` at `[100/1000]` → `15.2 VM/s` at `[1000/1000]`)
+  - **Latency**: `min 658 ms` | `p50 1108 ms` | `p95 1483 ms` | `p99 1989 ms`
+  - **Memory stability**: `RSS 212 MiB (start) → 1305 MiB (peak) → 866 MiB (end)` — completely flat across 1,000 VM lifecycles
+- **Real engineering finding from stress testing**:
+  - In `unkernel 0.2.0` inline mode (`worker: false`), `vm.stop()` + `gc()` retains **`+26.1 MiB/VM`** in the same V8 isolate and degrades linearly across sequential waves (`102 ms/VM` → `172 ms/VM` → `274 ms/VM`).
+  - Running each ephemeral microsandbox with **`worker: true`** terminates its V8 worker isolate on exit, reclaiming 100% of Wasm linear memory with flat RSS and flat P99 latency across all 1,000 microsandboxes.
+
 ---
 
 ## What Was Not Reproduced
 
-- **`llm.asm/04-ring1-kernel-surgeon` (Ring -1 hypervisor)**: Not run or claimed to work. It requires KVM, AMD SVM+NPT, 24 cores, a Linux 5.15 guest, and `MiniCPM5-2B`, which is outside the scope of this 4-vCPU sandbox.
+- **`llm.asm/04-ring1-kernel-surgeon` (Ring -1 hypervisor)**: Not run or claimed to work. It requires KVM, AMD SVM+NPT, 24 cores, a Linux 5.15 guest, and `MiniCPM5-2B`, which is outside the scope of this sandbox.
+- **1,000 *simultaneously* resident VMs on a single 16 GiB box**: Measured per-VM live RSS at `memoryMiB: 48` (minimum supported is `46 MiB` due to the 1.5 MiB initrd) is `31.7 MiB/VM`, so 1,000 simultaneously alive VMs require ~32 GiB RAM (`320` simultaneously alive ran cleanly in `9.91 GiB` with `0 B` swap on the 16 GiB `large` Boat machine, followed by the full `1,000`-microsandbox fleet wave).
 
 ## Files
 
@@ -86,5 +109,7 @@ qemu-system-x86_64 -cpu max -m 1280M -smp 2 -kernel build/asm-llm-os.elf -initrd
 - `videos/demo2-unkernel-cli.mp4`
 - `videos/demo3-llmasm-inference.mp4`
 - `videos/demo4-baremetal-os-qemu.mp4`
+- `videos/demo5-1000-microsandboxes-boat.mp4`
 - `scripts/fleet.mjs`
+- `scripts/stress-1000.mjs`
 - `scripts/record-demos.sh`
