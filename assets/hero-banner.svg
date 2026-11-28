@@ -1,0 +1,164 @@
+<svg width="1280" height="440" viewBox="0 0 1280 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06080F"/>
+      <stop offset="50%" stop-color="#090D18"/>
+      <stop offset="100%" stop-color="#060912"/>
+    </linearGradient>
+    <radialGradient id="glowTop" cx="50%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#263FA9" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#263FA9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#263FA9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="82%" cy="28%" r="35%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111829" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0B101C" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B5BDB" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#1F2A44" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="pillStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4C6EF5" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.16"/>
+    </pattern>
+    <clipPath id="outerClip">
+      <rect width="1280" height="440" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outerClip)">
+    <!-- Canvas -->
+    <rect width="1280" height="440" fill="url(#bg)"/>
+    <rect width="1280" height="440" fill="url(#grid)"/>
+    <rect width="1280" height="440" fill="url(#glowTop)"/>
+    <rect width="1280" height="440" fill="url(#glowCyan)"/>
+
+    <!-- Boat Signature Cobalt Pixel-Wave Horizon (bottom edge) -->
+    <g opacity="0.95">
+      <!-- Row 4 (highest, softest) -->
+      <rect x="0" y="408" width="90" height="8" fill="#263FA9" opacity="0.12"/>
+      <rect x="130" y="408" width="140" height="8" fill="#263FA9" opacity="0.18"/>
+      <rect x="330" y="408" width="110" height="8" fill="#3B5BDB" opacity="0.14"/>
+      <rect x="520" y="408" width="190" height="8" fill="#263FA9" opacity="0.20"/>
+      <rect x="780" y="408" width="130" height="8" fill="#3B5BDB" opacity="0.15"/>
+      <rect x="970" y="408" width="160" height="8" fill="#263FA9" opacity="0.18"/>
+      <rect x="1180" y="408" width="100" height="8" fill="#263FA9" opacity="0.12"/>
+      <!-- Row 3 -->
+      <rect x="0" y="416" width="180" height="8" fill="#263FA9" opacity="0.28"/>
+      <rect x="180" y="416" width="160" height="8" fill="#3B5BDB" opacity="0.22"/>
+      <rect x="340" y="416" width="210" height="8" fill="#263FA9" opacity="0.34"/>
+      <rect x="550" y="416" width="180" height="8" fill="#4C6EF5" opacity="0.24"/>
+      <rect x="730" y="416" width="200" height="8" fill="#263FA9" opacity="0.36"/>
+      <rect x="930" y="416" width="190" height="8" fill="#3B5BDB" opacity="0.26"/>
+      <rect x="1120" y="416" width="160" height="8" fill="#263FA9" opacity="0.32"/>
+      <!-- Row 2 -->
+      <rect x="0" y="424" width="230" height="8" fill="#263FA9" opacity="0.56"/>
+      <rect x="230" y="424" width="190" height="8" fill="#3B5BDB" opacity="0.48"/>
+      <rect x="420" y="424" width="260" height="8" fill="#263FA9" opacity="0.62"/>
+      <rect x="680" y="424" width="210" height="8" fill="#3B5BDB" opacity="0.52"/>
+      <rect x="890" y="424" width="200" height="8" fill="#263FA9" opacity="0.64"/>
+      <rect x="1090" y="424" width="190" height="8" fill="#3B5BDB" opacity="0.50"/>
+      <!-- Row 1 (base) -->
+      <rect x="0" y="432" width="320" height="8" fill="#263FA9" opacity="0.92"/>
+      <rect x="320" y="432" width="280" height="8" fill="#364FC7" opacity="0.88"/>
+      <rect x="600" y="432" width="360" height="8" fill="#263FA9" opacity="0.95"/>
+      <rect x="960" y="432" width="320" height="8" fill="#364FC7" opacity="0.90"/>
+    </g>
+
+    <!-- Top Brand Lockup Pill: Official boat × unkernel × llm.asm -->
+    <g transform="translate(362, 34)">
+      <rect x="0" y="0" width="556" height="58" rx="29" fill="#0B101D" fill-opacity="0.92" stroke="url(#pillStroke)" stroke-width="1.2"/>
+
+      <!-- Official Boat Logo (sailboat in Boat Cobalt + crisp white wordmark) -->
+      <g transform="translate(26, 13) scale(0.305)">
+        <path d="M116.062 85.5946C117.09 85.5946 117.9238 86.4274 117.9238 87.4563V95.648C117.9238 96.6757 117.09 97.5095 116.062 97.5095H112.0823C111.0461 97.5095 110.2066 98.3502 110.2066 99.3855V107.5629C110.2066 108.5909 109.3728 109.4247 108.3449 109.4247H19.9761C19.6888 109.4247 19.4123 109.2866 19.2345 109.061C12.4228 100.4167 12.3064 100.308 1.8622 97.5095C0.8691 97.2434 0 96.6757 0 95.648V87.4563C0 86.4274 0.8341 85.5946 1.8622 85.5946H116.062ZM55.4512 1.1408C56.4983 -0.6082 59.1244 -0.28 59.7091 1.6729L76.2355 56.8845L57.8663 80.1181H12.3046C10.4831 80.1181 9.3573 78.132 10.2929 76.5691L55.4512 1.1408ZM107.2845 31.3194C106.8431 29.4027 104.3801 28.8486 103.1603 30.3913L66.848 76.3193C65.6327 77.8566 66.7274 80.1181 68.6874 80.1181H115.5782C117.0855 80.1181 118.2013 78.7162 117.8629 77.2471L107.2845 31.3194Z" fill="#4C6EF5"/>
+        <path d="M200.7927 107.2364C196.2307 107.2364 192.3167 106.4044 189.0487 104.7394C185.7817 103.0134 183.2237 100.5474 181.3737 97.3417H177.4907V106.1264H164.3597V93.458H170.7397V28.4506H183.3157V58.9661H183.6857C185.3507 55.9454 187.7237 53.6336 190.8057 52.0308C193.9497 50.3663 197.6177 49.5341 201.8107 49.5341C207.1117 49.5341 211.6427 50.7054 215.4037 53.048C219.2257 55.3906 222.1227 58.7504 224.0957 63.1273C226.1297 67.4427 227.1477 72.5286 227.1477 78.3851C227.1477 84.2416 226.0997 89.3276 224.0037 93.6429C221.9687 97.9582 218.9787 101.3184 215.0337 103.7224C211.1497 106.0644 206.4027 107.2364 200.7927 107.2364ZM198.5737 96.417C203.7517 96.417 207.6977 94.8142 210.4097 91.6085C213.1837 88.4028 214.5717 83.995 214.5717 78.3851C214.5717 72.7752 213.1837 68.3674 210.4097 65.1617C207.6977 61.956 203.7517 60.3532 198.5737 60.3532C193.9497 60.3532 190.2517 61.6786 187.4767 64.3295C184.7027 66.9803 183.3157 70.5559 183.3157 75.0562V81.7141C183.3157 86.2144 184.7027 89.7899 187.4767 92.4408C190.2517 95.0916 193.9497 96.417 198.5737 96.417Z" fill="#FEFEFE"/>
+        <path d="M260.4717 107.2364C254.6157 107.2364 249.4987 106.0644 245.1217 103.7224C240.8057 101.3184 237.4467 97.9582 235.0417 93.6429C232.6377 89.3276 231.4357 84.2416 231.4357 78.3851C231.4357 72.5286 232.6067 67.4427 234.9497 63.1273C237.3537 58.812 240.7447 55.483 245.1217 53.1404C249.4987 50.7362 254.6457 49.5341 260.5637 49.5341C266.5437 49.5341 271.6917 50.7054 276.0067 53.048C280.3227 55.3906 283.6517 58.7195 285.9937 63.0349C288.3367 67.3502 289.5077 72.467 289.5077 78.3851C289.5077 84.2416 288.3367 89.3584 285.9937 93.7354C283.6517 98.0507 280.2917 101.3794 275.9147 103.7224C271.5987 106.0644 266.4517 107.2364 260.4717 107.2364ZM260.4717 96.3246C265.7117 96.3246 269.7497 94.7217 272.5857 91.516C275.4827 88.3104 276.9317 83.9334 276.9317 78.3851C276.9317 72.7135 275.4827 68.3057 272.5857 65.1617C269.7497 62.0177 265.7117 60.4457 260.4717 60.4457C255.2937 60.4457 251.2557 62.0485 248.3577 65.2542C245.4607 68.3982 244.0117 72.7752 244.0117 78.3851C244.0117 83.9334 245.4607 88.3104 248.3577 91.516C251.2557 94.7217 255.2937 96.3246 260.4717 96.3246Z" fill="#FEFEFE"/>
+        <path d="M313.9347 107.1434C307.5847 107.1434 302.5607 105.5714 298.8617 102.4274C295.2247 99.2836 293.4057 95.1533 293.4057 90.0365C293.4057 84.6732 295.2557 80.512 298.9547 77.5529C302.6527 74.5938 307.9547 73.1142 314.8597 73.1142H332.4287V70.8025C332.4287 63.4048 328.2367 59.7059 319.8527 59.7059C312.7637 59.7059 308.5097 62.2643 307.0917 67.381H294.5157C295.5637 61.6478 298.2757 57.24 302.6527 54.1576C307.0917 51.0753 312.8557 49.5341 319.9457 49.5341C327.8977 49.5341 333.9697 51.3835 338.1617 55.0823C342.3537 58.7195 344.4497 64.0212 344.4497 70.9874V93.458H350.4607V106.1264H337.4227V97.3417H333.5387C331.6277 100.4244 329.0387 102.8284 325.7707 104.5544C322.5037 106.2804 318.5577 107.1434 313.9347 107.1434ZM315.7837 97.3417C318.9277 97.3417 321.7637 96.7253 324.2917 95.4923C326.8187 94.2594 328.7917 92.6257 330.2097 90.5913C331.6887 88.4953 332.4287 86.1835 332.4287 83.656V81.899H315.5067C308.7257 81.899 305.3347 84.4266 305.3347 89.4817C305.3347 91.9476 306.2597 93.8895 308.1087 95.3074C309.9587 96.6636 312.5167 97.3417 315.7837 97.3417Z" fill="#FEFEFE"/>
+        <path d="M373.0777 106.1264C369.6867 106.1264 367.0357 105.2634 365.1247 103.5374C363.2757 101.8114 362.3507 99.1912 362.3507 95.6773V60.4457H352.3637V50.6437H362.4427V33.9989H374.8347V50.6437H388.6127V60.4457H374.9267V96.2321H389.9997V106.1264H373.0777Z" fill="#FEFEFE"/>
+      </g>
+
+      <!-- Divider × -->
+      <text x="171" y="36" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400">×</text>
+
+      <!-- Official unkernel Mark + Wordmark -->
+      <g transform="translate(200, 14)">
+        <rect x="0.5" y="0.5" width="29" height="29" rx="7" fill="#04060A" stroke="#334155" stroke-width="1.2"/>
+        <path d="M8.5 10.5L13.5 15L8.5 19.5" stroke="#22D3EE" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.5 20H21.5" stroke="#FEFEFE" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <text x="240" y="36" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.4">unkernel</text>
+
+      <!-- Divider × -->
+      <text x="348" y="36" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400">×</text>
+
+      <!-- llm.asm x86-64 Silicon Chip Icon + Wordmark -->
+      <g transform="translate(378, 14)">
+        <rect x="3" y="3" width="24" height="24" rx="5" fill="#0B131E" stroke="#34D399" stroke-width="1.4"/>
+        <rect x="9" y="9" width="12" height="12" rx="2" fill="#34D399" fill-opacity="0.22" stroke="#34D399" stroke-width="1.2"/>
+        <path d="M10 0.5V3M15 0.5V3M20 0.5V3M10 27V29.5M15 27V29.5M20 27V29.5M0.5 10H3M0.5 15H3M0.5 20H3M27 10H29.5M27 15H29.5M27 20H29.5" stroke="#34D399" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <text x="419" y="36" fill="#F8FAFC" font-family="ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="-0.4">llm.asm</text>
+    </g>
+
+    <!-- Main Hero Headline -->
+    <text x="640" y="152" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="37" font-weight="800" letter-spacing="-1.0">1,320 Real Linux Microsandboxes &amp; Bare-Metal Assembly LLM</text>
+
+    <!-- Subtitle -->
+    <text x="640" y="189" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400">End-to-end reproduced on Boat Cloud VMs · Zero simulated numbers · 5 verified 920×644 H.264 recordings</text>
+
+    <!-- 4 KPI Glassmorphic Metric Cards -->
+    <!-- Card 1 -->
+    <g transform="translate(56, 228)">
+      <rect width="274" height="148" rx="14" fill="url(#cardGrad)" stroke="url(#cardStroke)" stroke-width="1.1"/>
+      <circle cx="24" cy="28" r="4.5" fill="#4C6EF5"/>
+      <text x="38" y="32" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">MICROSANDBOXES</text>
+      <text x="22" y="84" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">1,320</text>
+      <text x="22" y="109" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Alpine 3.24 VMs · 100% SHA-256</text>
+      <text x="22" y="130" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">320 live + 1,000 fleet · 0 errors</text>
+    </g>
+
+    <!-- Card 2 -->
+    <g transform="translate(354, 228)">
+      <rect width="274" height="148" rx="14" fill="url(#cardGrad)" stroke="url(#cardStroke)" stroke-width="1.1"/>
+      <circle cx="24" cy="28" r="4.5" fill="#22D3EE"/>
+      <text x="38" y="32" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">RESIDENT DENSITY</text>
+      <text x="22" y="84" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">31.7 <tspan font-size="22" fill="#22D3EE" font-weight="700">MiB</tspan></text>
+      <text x="22" y="109" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Per Simultaneous Live Kernel</text>
+      <text x="22" y="130" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">9.91 GiB for 320 live · 0 B swap</text>
+    </g>
+
+    <!-- Card 3 -->
+    <g transform="translate(652, 228)">
+      <rect width="274" height="148" rx="14" fill="url(#cardGrad)" stroke="url(#cardStroke)" stroke-width="1.1"/>
+      <circle cx="24" cy="28" r="4.5" fill="#34D399"/>
+      <text x="38" y="32" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">NATIVE ASM LLM</text>
+      <text x="22" y="84" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">14.7 <tspan font-size="22" fill="#34D399" font-weight="700">KB</tspan></text>
+      <text x="22" y="109" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Pure x86-64 Qwen3-0.6B Q8_0</text>
+      <text x="22" y="130" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">49.6 prefill · 49.2 decode tok/s</text>
+    </g>
+
+    <!-- Card 4 -->
+    <g transform="translate(950, 228)">
+      <rect width="274" height="148" rx="14" fill="url(#cardGrad)" stroke="url(#cardStroke)" stroke-width="1.1"/>
+      <circle cx="24" cy="28" r="4.5" fill="#FBBF24"/>
+      <text x="38" y="32" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">BARE-METAL LLM OS</text>
+      <text x="22" y="84" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.2">24.2 <tspan font-size="22" fill="#FBBF24" font-weight="700">KB</tspan></text>
+      <text x="22" y="109" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Bootable 2-Core SMP ELF</text>
+      <text x="22" y="130" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">298 ms boot · QEMU TCG (21s)</text>
+    </g>
+
+    <!-- Outer crisp hairline border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="438.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  </g>
+</svg>

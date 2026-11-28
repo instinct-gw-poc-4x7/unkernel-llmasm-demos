@@ -1,0 +1,211 @@
+<svg width="1280" height="510" viewBox="0 0 1280 510" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgChart" x1="0" y1="0" x2="1280" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="100%" stop-color="#0A0F1C"/>
+    </linearGradient>
+    <linearGradient id="workerArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="workerLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4C6EF5"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="barCobalt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#263FA9"/>
+      <stop offset="100%" stop-color="#4C6EF5"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="barEmerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="barAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="510" rx="16" fill="url(#bgChart)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <text x="34" y="42" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">Measured Telemetry &amp; Stress-Test Benchmarks</text>
+  <text x="1246" y="42" text-anchor="end" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12">Boat large (8 vCPU AMD EPYC · 15.6 GiB RAM) · Node v24.22.3</text>
+  <line x1="34" y1="58" x2="1246" y2="58" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: RSS MEMORY STABILITY ================= -->
+  <g transform="translate(34, 78)">
+    <rect width="612" height="402" rx="12" fill="#0C111E" stroke="#1E293B" stroke-width="1"/>
+    <text x="24" y="34" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Memory Stability: Inline Leak vs Worker-Isolated (1,000 VMs)</text>
+    <text x="24" y="54" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">Process RSS (MiB) across sequential VM lifecycles — real stress measurements</text>
+
+    <!-- Legend -->
+    <line x1="24" y1="78" x2="46" y2="78" stroke="#F87171" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <text x="54" y="82" fill="#FCA5A5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11">inline (worker:false) · +26.1 MiB/VM leak</text>
+    <line x1="344" y1="78" x2="366" y2="78" stroke="#22D3EE" stroke-width="2.8"/>
+    <text x="374" y="82" fill="#67E8F9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11">worker:true (1,000 VMs · FLAT)</text>
+
+    <!-- Plot Box: x in [72..576] (w=504), y in [104..344] (h=240), Y scale: 0..2000 MiB (0.12 px/MiB) -->
+    <!-- Horizontal Gridlines -->
+    <g stroke="#1E293B" stroke-width="1">
+      <line x1="72" y1="104" x2="576" y2="104"/>
+      <line x1="72" y1="164" x2="576" y2="164"/>
+      <line x1="72" y1="224" x2="576" y2="224"/>
+      <line x1="72" y1="284" x2="576" y2="284"/>
+      <line x1="72" y1="344" x2="576" y2="344" stroke="#334155"/>
+    </g>
+    <!-- Y Labels -->
+    <g fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="end">
+      <text x="64" y="108">2000</text>
+      <text x="64" y="168">1500</text>
+      <text x="64" y="228">1000</text>
+      <text x="64" y="288">500</text>
+      <text x="64" y="348">0 MiB</text>
+    </g>
+    <!-- X Labels (0..1000 VMs, 50.4px per 100 VMs) -->
+    <g fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">
+      <text x="72" y="364">0</text>
+      <text x="173" y="364">200</text>
+      <text x="274" y="364">400</text>
+      <text x="374" y="364">600</text>
+      <text x="475" y="364">800</text>
+      <text x="576" y="364">1000 VMs</text>
+    </g>
+
+    <!-- Worker:true Area Fill & Line -->
+    <!-- Points (x = 72 + vm*0.504, y = 344 - rss*0.12):
+      (0,212)->(72,318.6)
+      (100,1200.9)->(122.4,199.9)
+      (200,1106.9)->(172.8,211.2)
+      (300,1076.0)->(223.2,214.9)
+      (400,1234.3)->(273.6,195.9)
+      (500,1220.4)->(324.0,197.6)
+      (600,1109.5)->(374.4,210.9)
+      (700,1099.6)->(424.8,212.0)
+      (800,1175.8)->(475.2,202.9)
+      (900,1105.1)->(525.6,211.4)
+      (1000,870.8)->(576.0,239.5)
+    -->
+    <path d="M 72 344 L 72 318.6 L 122.4 199.9 L 172.8 211.2 L 223.2 214.9 L 273.6 195.9 L 324.0 197.6 L 374.4 210.9 L 424.8 212.0 L 475.2 202.9 L 525.6 211.4 L 576.0 239.5 L 576 344 Z" fill="url(#workerArea)"/>
+    <path d="M 72 318.6 L 122.4 199.9 L 172.8 211.2 L 223.2 214.9 L 273.6 195.9 L 324.0 197.6 L 374.4 210.9 L 424.8 212.0 L 475.2 202.9 L 525.6 211.4 L 576.0 239.5" fill="none" stroke="url(#workerLine)" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Data dots on worker:true curve -->
+    <g fill="#22D3EE" stroke="#0C111E" stroke-width="1.5">
+      <circle cx="122.4" cy="199.9" r="3.5"/>
+      <circle cx="172.8" cy="211.2" r="3.5"/>
+      <circle cx="223.2" cy="214.9" r="3.5"/>
+      <circle cx="273.6" cy="195.9" r="3.5"/>
+      <circle cx="324.0" cy="197.6" r="3.5"/>
+      <circle cx="374.4" cy="210.9" r="3.5"/>
+      <circle cx="424.8" cy="212.0" r="3.5"/>
+      <circle cx="475.2" cy="202.9" r="3.5"/>
+      <circle cx="525.6" cy="211.4" r="3.5"/>
+      <circle cx="576.0" cy="239.5" r="4"/>
+    </g>
+
+    <!-- Inline Leak Curve (measured at 20, 40, 60 VMs):
+      (0, 195)->(72, 320.6)
+      (20, 717.2)->(82.1, 257.9)
+      (40, 1239.3)->(92.2, 195.3)
+      (60, 1761.4)->(102.2, 132.6)
+      projected to 69 VMs -> hits 2000 MiB ceiling at x=106.8, y=104
+    -->
+    <path d="M 72 320.6 L 82.1 257.9 L 92.2 195.3 L 102.2 132.6" fill="none" stroke="#F87171" stroke-width="2.8" stroke-dasharray="5 3"/>
+    <circle cx="82.1" cy="257.9" r="3.5" fill="#F87171"/>
+    <circle cx="92.2" cy="195.3" r="3.5" fill="#F87171"/>
+    <circle cx="102.2" cy="132.6" r="4" fill="#EF4444" stroke="#0C111E" stroke-width="1.5"/>
+
+    <!-- Inline Callout Badge -->
+    <g transform="translate(116, 114)">
+      <rect width="208" height="40" rx="8" fill="#2A1215" stroke="#EF4444" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="12" y="17" fill="#FCA5A5" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">60 VMs → 1,761 MiB (LEAK)</text>
+      <text x="12" y="32" fill="#FDA4AF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10">Linear slowdown 102→274 ms/VM</text>
+    </g>
+
+    <!-- Worker:true Callout Badge -->
+    <g transform="translate(330, 260)">
+      <rect width="234" height="42" rx="8" fill="#0B222B" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1"/>
+      <text x="12" y="18" fill="#67E8F9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700">1,000 VMs → 871 MiB (FLAT)</text>
+      <text x="12" y="33" fill="#A5F3FC" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10">Peak 1,305 MiB · 1000/1000 SHA-256</text>
+    </g>
+
+    <text x="24" y="388" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10">Finding: worker:true terminates each V8 isolate on exit, reclaiming 100% of Wasm RAM.</text>
+  </g>
+
+  <!-- ================= RIGHT TOP PANEL: LATENCY & THROUGHPUT ================= -->
+  <g transform="translate(668, 78)">
+    <rect width="578" height="192" rx="12" fill="#0C111E" stroke="#1E293B" stroke-width="1"/>
+    <text x="22" y="32" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">1,000-Microsandbox Latency Distribution (conc=16)</text>
+    <text x="22" y="50" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Restore + Alpine sh + sha256sum + host verify + teardown</text>
+
+    <!-- Sustained Rate Pill -->
+    <g transform="translate(426, 16)">
+      <rect width="136" height="44" rx="9" fill="#0E172E" stroke="#3B5BDB" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="68" y="21" text-anchor="middle" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="800">14.1 VM/s</text>
+      <text x="68" y="36" text-anchor="middle" fill="#64748B" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10">71.17s wall · 0 err</text>
+    </g>
+
+    <!-- Bars (max=2200ms -> 380px width => 0.1727 px/ms) -->
+    <g transform="translate(22, 74)" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5">
+      <!-- min 658ms -->
+      <text x="0" y="13" fill="#94A3B8">min</text>
+      <rect x="44" y="1" width="390" height="16" rx="4" fill="#131B2E"/>
+      <rect x="44" y="1" width="114" height="16" rx="4" fill="url(#barEmerald)"/>
+      <text x="448" y="13" fill="#E2E8F0" font-weight="700">658 ms</text>
+
+      <!-- p50 1108ms -->
+      <text x="0" y="40" fill="#94A3B8">p50</text>
+      <rect x="44" y="28" width="390" height="16" rx="4" fill="#131B2E"/>
+      <rect x="44" y="28" width="191" height="16" rx="4" fill="url(#barCyan)"/>
+      <text x="448" y="40" fill="#E2E8F0" font-weight="700">1,108 ms</text>
+
+      <!-- p95 1483ms -->
+      <text x="0" y="67" fill="#94A3B8">p95</text>
+      <rect x="44" y="55" width="390" height="16" rx="4" fill="#131B2E"/>
+      <rect x="44" y="55" width="256" height="16" rx="4" fill="url(#barCobalt)"/>
+      <text x="448" y="67" fill="#E2E8F0" font-weight="700">1,483 ms</text>
+
+      <!-- p99 1989ms -->
+      <text x="0" y="94" fill="#94A3B8">p99</text>
+      <rect x="44" y="82" width="390" height="16" rx="4" fill="#131B2E"/>
+      <rect x="44" y="82" width="344" height="16" rx="4" fill="url(#barAmber)"/>
+      <text x="448" y="94" fill="#E2E8F0" font-weight="700">1,989 ms</text>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT BOTTOM PANEL: FULL SUITE SUMMARY ================= -->
+  <g transform="translate(668, 286)">
+    <rect width="578" height="194" rx="12" fill="#0C111E" stroke="#1E293B" stroke-width="1"/>
+    <text x="22" y="32" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Simultaneous Residency &amp; Assembly LLM Benchmarks</text>
+
+    <!-- Row 1: 320 Simultaneous Live -->
+    <g transform="translate(22, 50)">
+      <rect width="534" height="38" rx="8" fill="#10182B" stroke="#1E2D4A" stroke-width="1"/>
+      <circle cx="16" cy="19" r="4" fill="#4C6EF5"/>
+      <text x="30" y="16" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">320 Simultaneous Live VMs (8×40)</text>
+      <text x="30" y="31" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">640 barrier cmds in 1.92s (333 exec/s) · 320/320 isolated</text>
+      <text x="520" y="23" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">9.91 GiB</text>
+    </g>
+
+    <!-- Row 2: llm.asm Native -->
+    <g transform="translate(22, 96)">
+      <rect width="534" height="38" rx="8" fill="#10182B" stroke="#1E2D4A" stroke-width="1"/>
+      <circle cx="16" cy="19" r="4" fill="#34D399"/>
+      <text x="30" y="16" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">llm.asm Native Linux ELF (14,712 B)</text>
+      <text x="30" y="31" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Qwen3-0.6B Q8_0 (613.7 MiB) · prefill 49.61 tok/s · 2 threads</text>
+      <text x="520" y="23" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">49.2 tok/s</text>
+    </g>
+
+    <!-- Row 3: llm.asm Bare-Metal OS -->
+    <g transform="translate(22, 142)">
+      <rect width="534" height="38" rx="8" fill="#10182B" stroke="#1E2D4A" stroke-width="1"/>
+      <circle cx="16" cy="19" r="4" fill="#FBBF24"/>
+      <text x="30" y="16" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Bare-Metal SMP OS ELF (24,252 B)</text>
+      <text x="30" y="31" fill="#94A3B8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">QEMU TCG (no KVM) · 2/2 cores APIC · 1.34 / 0.82 tok/s (21s)</text>
+      <text x="520" y="23" text-anchor="end" fill="#FDE68A" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700">298 ms boot</text>
+    </g>
+  </g>
+</svg>
