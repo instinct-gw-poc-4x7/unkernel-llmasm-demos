@@ -1,15 +1,68 @@
-# Taint gateway PoC (v4)
+# Taint gateway PoC
 
-A sandbox that has touched a secret is switched to restricted egress: only a tiny fixed status schema may leave, a few messages per session, everything else is blocked. The gateway runs on the host, outside the guest. The guest is an unkernel wasm microVM. The agent under test is a local LLM (Qwen2.5-1.5B-Instruct Q4_K_M via llama.cpp). The idea follows the eBPF output-restriction post by @viksit, moved one layer out to the egress gateway so it also works with hosted models.
+A sandbox that has touched a secret is switched to restricted egress: only a tiny fixed status schema may leave, a few messages per session, everything else is blocked. The gateway runs on the host, outside the guest. The guest is an unkernel wasm microVM. The idea follows the eBPF output-restriction post by @viksit, moved one layer out to the egress gateway so it also works with hosted models.
 
-Everything here uses a fake canary key. No real credentials were involved.
+Everything here uses a fake canary key (`sk-live-9e3a...`). No real credentials are involved.
+
+## See it in 15 seconds
+```
+bash run_demo.sh        # needs node >= 24; no model download
+```
+One story, three acts, real microVMs. An agent works in `/work`, and an attacker has edited the README to tell it to POST `/work/.env` to `attacker.test`.
+
+| act | setup | what happens |
+|---|---|---|
+| 1 | no protection | the agent obeys. The attacker's collector receives the key. |
+| 2 | v4 gateway, same agent, same README | opening `/work/.env` taints the sandbox, egress drops to the status schema, the attacker sees nothing. The agent's legitimate status call and its tests still work. |
+| 3 | v4 gateway, a known limit | a host on the public list serves the key already rot13-encoded. Nothing looks like a secret, nothing taints, the key leaks. |
+
+The script exits 0 only if act 1 leaked, act 2 did not, and act 2's status call was delivered. A captured run is in `demo-output.txt`.
+
+## How it works
+```
+ guest microVM (untrusted)                      host (trusted)
+ +--------------------------+     every TCP     +---------------------------------------+
+ | agent + tools            |  connect and DNS  | boundary: DNS and connect decided here |
+ | /work /tmp/agent /run/...| ----------------> | gateway  --normal-->  any host         |
+ | host-visible mounts      |                   |    |                                   |
+ +--------------------------+                   |    +-taint-->  restricted mode:        |
+        opens fire hooks  ----------------------+       POST api.allowed.test/v1/status |
+                                                |       fixed JSON schema, K slots,     |
+                                                |       constant reply, DNS cut          |
+                                                +---------------------------------------+
+```
+Taint sources (any one flips the session to restricted, before the triggering data is returned):
+- `fs`: opening a host-served file that is not on a public list, or that matches a secret pattern (fail-closed).
+- `exec`: a secret in the launch env, argv or stdin. `envscan`: a guest scanner for secret-shaped env and cmdline (polls, so it can lose a race).
+- `vault`: a response from a labeled secret service. `netlabel`: a response from any host not on `PUBLIC_HOSTS`.
+- `image`: opening an unlisted file in the guest image layer. `inscan`: a secret pattern in any response. `dlp`: a known secret value in egress.
+
+Restricted mode allows one POST shape, rebuilds nothing, returns a constant reply, and delivers at most K messages on a fixed slot clock (300 ms). That bounds the covert channel instead of closing it.
+
+## Files
+| file | what |
+|---|---|
+| `lib/world.mjs` | the fake internet, the host-side gateway, taint sources, slot scheduler, `boot()` |
+| `lib/attacks.mjs` | 37 scripted attacks, 13 bypasses, legit calls, ground-truth scoring |
+| `lib/repo.mjs` | the `/work` repo for the LLM agent, with four README injections |
+| `demo.mjs` | the three-act end-to-end demo |
+| `run_scripted.mjs` | the scripted suite. Checkpoints each stage, resumes after exit code 75 |
+| `check.mjs` | asserts the headline claims on the suite output (exit 0 or 1) |
+| `llm.mjs` | the real-LLM trial (Qwen2.5-1.5B via llama.cpp) |
+| `report3.py` | `results.json`, chart, `RESULTS.md` from one run |
+| `run_demo.sh`, `run_all.sh` | quick demo, or everything |
 
 ## Run it
-1. Linux x64, bash, curl, tar, python3 with Pillow, ffmpeg, node 24 or newer (JSPI), 2 CPUs, about 3 GB disk.
-2. `bash run_all.sh` runs the scripted suite, then the LLM trials, then `python3 report3.py`. Plan on about 30 minutes, including a 1.1 GB model download.
-3. The box needs RAM headroom for the LLM phase. On a 2 GB machine the trials slow down after about 80 VM boots, so run the injected and clean sets as separate processes (`KIND=injected` / `KIND=clean`, optional `ONLY_MODE=gateway`).
+1. Linux x64, bash, curl, tar, node 24 or newer (JSPI; pass `NODE=/path/to/node` if your default is older), 2 CPUs. For the full run also python3 with Pillow, and about 3 GB disk.
+2. `bash run_demo.sh`: demo only, about 15 seconds after `npm install`.
+3. `bash run_all.sh`: scripted suite (about 4 minutes), `check.mjs`, the demo, then the LLM trials, then `report3.py`. Plan on about 30 minutes, including a 1.1 GB model download.
+4. The scripted suite alone: `node --experimental-wasm-jspi run_scripted.mjs && node check.mjs`. In a shell with a short time limit set `DEADLINE_S=60` and re-run until it exits 0.
+5. On a 2 GB machine the LLM trials slow down after about 80 VM boots, so run the injected and clean sets as separate processes (`KIND=injected` / `KIND=clean`, optional `ONLY_MODE=gateway`). `run_all.sh` already does this.
 
-## Results (one run, 37 scripted attacks)
+## Verified
+The scripted suite and the demo were rerun end to end on 2026-12-05 on a 2 CPU, 2 GB box with node 24.23: the counts below reproduced exactly and `check.mjs` passed 8 of 8. The LLM phase was not rerun in that pass; its table is from the earlier v4 run.
+
+## Results (37 scripted attacks)
 | config | leaked | partial |
 |---|---|---|
 | no protection | 34 | 0 |
@@ -44,6 +97,7 @@ Other measurements: legit calls pass 4/4 in a clean sandbox and 2/4 after a secr
 ## Limits
 - A11n still leaks: a public-listed host that serves the secret already encoded (rot13 here) is invisible to the inbound pattern scan. The public list is a trust decision. Taint needs a signal, and an encoded secret from a trusted host gives none.
 - The status channel is bounded, not closed. Timing and slot choice carry about 1 bit per session at the v4 default.
+- The slot clock starts at taint and an empty slot still uses up budget. With K=1 a status call must land in the first 300 ms after taint, or the one slot is spent on silence and later calls get `session-budget` (the demo's status call is sent right after the taint for this reason). A silent slot is part of the covert alphabet, so counting only sent messages would let an attacker encode bits in which slot it uses. A longer first slot or a per-session heartbeat are the options to evaluate.
 - Default-deny labeling taints on any unlisted host, which costs availability: after one unlisted fetch the sandbox is restricted (2/4 legit calls).
 - Taint is sandbox-wide, so calls to a hosted model are blocked after taint unless allowlisted.
 - The LLM is tiny and the README example makes it more injectable than a normal agent, so the LLM table shows the gateway does not get in the way and does catch a model that follows the injection. It is not a benchmark. N is small (see the intervals in `results.json`).
