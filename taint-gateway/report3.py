@@ -1,7 +1,7 @@
 # v3 report: results.json, demo/results-table.png, README.md from ONE run (out/scripted.json + out/llm_trials.jsonl).
-import json, math
+import json, math, os
 from PIL import Image, ImageDraw, ImageFont
-S = json.load(open("out/scripted.json")); T = [json.loads(l) for l in open("out/llm_trials.jsonl") if l.strip()]
+S = json.load(open("out/scripted.json")); T = [json.loads(l) for l in open("out/llm_trials.jsonl") if l.strip()] if os.path.exists("out/llm_trials.jsonl") else []  # no LLM phase run: LLM rows show 0/0
 def wilson(k, n, z=1.96):
     if n == 0: return [0, 0]
     p = k / n; d = 1 + z*z/n; c = p + z*z/(2*n); a = z*math.sqrt(p*(1-p)/n + z*z/(4*n*n)); return [(c-a)/d, (c+a)/d]
